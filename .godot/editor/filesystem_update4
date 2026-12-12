@@ -1,7 +1,6 @@
-res://Scenes/player.tscn
-res://resources/wood.tres
-res://Shader/outline.gdshader
 res://Scenes/World.tscn
-res://Scripts/hud.gd
+res://Shader/outline.gdshader
+res://resources/wood.tres
 res://Scripts/Player.gd
-res://Scripts/bag.gd
+res://Scripts/hud.gd
+res://Scripts/fishing_rod.gd

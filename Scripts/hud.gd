@@ -1,4 +1,3 @@
-
 extends CanvasLayer
 
 @onready var main_invent: Control = $MainInvent
@@ -12,6 +11,7 @@ var slots: Array[InventorySlot] = []
 var chest_slots: Array[InventorySlot] = []
 
 var active_chest: Chest = null
+var player: Node = null
 
 
 func _ready() -> void:
@@ -32,29 +32,63 @@ func _ready() -> void:
 		if child is InventorySlot:
 			chest_slots.append(child)
 
-func _input(event: InputEvent) -> void:
 
+func _exit_tree() -> void:
+	# Don't lose chest contents if the HUD is removed (scene change, etc.).
+	save_chest_inventory()
+
+
+func _input(event: InputEvent) -> void:
 	# Close chest when interact is pressed again.
-	if event.is_action_pressed("interact") and active_chest != null:
+	if event.is_action_pressed("interact") and _chest_is_open():
 		close_chest_ui()
 		get_viewport().set_input_as_handled()
 		return
 
 	if event.is_action_pressed("inventory"):
+		get_viewport().set_input_as_handled()
 
 		# If a chest is open, close it first.
-		if active_chest != null:
+		if _chest_is_open():
 			close_chest_ui()
 			return
 
-		main_invent.visible = !main_invent.visible
-
 		if main_invent.visible:
-			player_invent.show()
-			chest_invent.hide()
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			close_inventory_ui()
 		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			open_inventory_ui()
+
+
+# ---------- Central lock: the ONLY place mouse mode / player lock are set ----------
+
+func set_ui_open(open: bool) -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if open else Input.MOUSE_MODE_CAPTURED
+
+	# Fetch lazily so it doesn't matter whether the HUD or player loads first.
+	if not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("player")
+	if is_instance_valid(player):
+		player.input_locked = open
+
+
+func _chest_is_open() -> bool:
+	return active_chest != null and is_instance_valid(active_chest)
+
+
+# ---------- Player inventory ----------
+
+func open_inventory_ui() -> void:
+	main_invent.show()
+	player_invent.show()
+	chest_invent.hide()
+	set_ui_open(true)
+
+
+func close_inventory_ui() -> void:
+	main_invent.hide()
+	chest_invent.hide()
+	set_ui_open(false)
+
 
 func add_item(item: ItemData) -> void:
 	for slot in slots:
@@ -66,11 +100,11 @@ func add_item(item: ItemData) -> void:
 	print("Inventory is full!")
 
 
-# OPEN CHEST
-func open_chest_ui(chest: Chest) -> void:
+# ---------- Chest ----------
 
+func open_chest_ui(chest: Chest) -> void:
 	# Save the previous chest if switching directly.
-	if active_chest != null and active_chest != chest:
+	if _chest_is_open() and active_chest != chest:
 		save_chest_inventory()
 		active_chest.is_open = false
 
@@ -87,24 +121,20 @@ func open_chest_ui(chest: Chest) -> void:
 	main_invent.show()
 	player_invent.show()
 	chest_invent.show()
+	set_ui_open(true)
 
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-
-# SAVE CHEST
 func save_chest_inventory() -> void:
-	if active_chest == null:
+	if not _chest_is_open():
 		return
 
 	active_chest.inventory_items.clear()
-
 	for slot in chest_slots:
 		active_chest.inventory_items.append(slot.item_data)
 
 
-# CLOSE CHEST
 func close_chest_ui() -> void:
-	if active_chest != null:
+	if _chest_is_open():
 		save_chest_inventory()
 		active_chest.is_open = false
 
@@ -112,6 +142,4 @@ func close_chest_ui() -> void:
 
 	chest_invent.hide()
 	main_invent.hide()
-
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	
+	set_ui_open(false)

@@ -11,7 +11,9 @@ extends Node3D
 @export var inventory_hud: CanvasLayer
 
 var is_cast := false
-var invent = false
+
+# The player, used to check whether any UI (inventory / chest) is open.
+var player: Node = null
 
 # The bobber's starting position relative to the fishing rod.
 var starting_local_position: Vector3
@@ -21,7 +23,8 @@ var caught_object: Node3D = null
 
 
 func _ready():
-	
+	player = get_tree().get_first_node_in_group("player")
+
 	# Remember where the bobber starts relative to the rod.
 	starting_local_position = to_local(bobber.global_position)
 
@@ -41,12 +44,16 @@ func _ready():
 	update_line()
 
 
+# True whenever the inventory or a chest is open.
+func is_ui_locked() -> bool:
+	if not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("player")
+	return is_instance_valid(player) and player.input_locked
+
+
 func _process(_delta):
-	# Cast when the player presses the cast button.
-	if Input.is_action_just_pressed("inventory"):
-		invent = !invent
-		
-	if Input.is_action_just_pressed("cast") and not is_cast and !invent:
+	# Cast when the player presses the cast button (and no UI is open).
+	if Input.is_action_just_pressed("cast") and not is_cast and not is_ui_locked():
 		cast()
 
 	# Keep the fishing line connected to the rod and bobber.
@@ -54,8 +61,8 @@ func _process(_delta):
 
 
 func _physics_process(_delta):
-	# Reel while the reel button is being held.
-	if is_cast and Input.is_action_pressed("reel") and !invent:
+	# Reel while the reel button is being held (and no UI is open).
+	if is_cast and Input.is_action_pressed("reel") and not is_ui_locked():
 		reel_bobber()
 
 
@@ -107,8 +114,6 @@ func reel_bobber():
 		direction = direction.normalized()
 
 	# Directly control the bobber's velocity while reeling.
-	# This makes the reel much more predictable than applying
-	# a constant force.
 	bobber.linear_velocity = direction * reel_force
 
 	# Prevent the bobber from spinning while being reeled.
@@ -147,18 +152,13 @@ func catch_object(object: Node3D):
 	var caught_transform := object.global_transform
 
 	# If the object is a RigidBody3D, stop its physics movement.
-	if object is RigidBody3D or Node3D:
+	if object is RigidBody3D:
 		object.freeze = true
 		object.linear_velocity = Vector3.ZERO
 		object.angular_velocity = Vector3.ZERO
 
 	# Find every CollisionShape3D inside the caught object.
-	var collision_shapes := object.find_children(
-		"*",
-		"CollisionShape3D",
-		true,
-		false
-	)
+	var collision_shapes := object.find_children("*", "CollisionShape3D", true, false)
 
 	# Disable all of its collision shapes.
 	for shape in collision_shapes:
@@ -172,46 +172,28 @@ func catch_object(object: Node3D):
 	bobber.linear_velocity = Vector3.ZERO
 	bobber.angular_velocity = Vector3.ZERO
 
-	# Attach the object to the bobber.
-	#
-	# "true" keeps the object's global transform while
-	# changing its parent.
+	# Attach the object to the bobber, keeping its global transform.
 	object.reparent(bobber, true)
 
 	# Restore the exact position where the object was caught.
 	object.global_transform = caught_transform
 
-	# Stop the object from moving relative to the bobber.
-	if object is RigidBody3D:
-		object.freeze = true
-		object.linear_velocity = Vector3.ZERO
-		object.angular_velocity = Vector3.ZERO
-
 
 # ============================================================
 # FINISH REEL
 # ============================================================
-func finish_reel():
-	print("Finish reel called!")
 
+func finish_reel():
 	is_cast = false
 
 	bobber.linear_velocity = Vector3.ZERO
 	bobber.angular_velocity = Vector3.ZERO
 
 	if caught_object != null:
-		print("Caught object exists: ", caught_object.name)
-
 		var item_data = caught_object.get("item_data")
 
-		print("Item data found: ", item_data)
-
 		if item_data is ItemData:
-			print("ItemData is valid!")
-
 			if is_instance_valid(inventory_hud):
-				print("Inventory HUD found!")
-
 				inventory_hud.add_item(item_data)
 				print("Caught: ", item_data.name)
 			else:
@@ -229,6 +211,7 @@ func finish_reel():
 	bobber.freeze = true
 
 	update_line()
+
 
 # ============================================================
 # FISHING LINE
@@ -250,13 +233,11 @@ func update_line():
 	var direction := bobber_position - rod_position
 	var distance := direction.length()
 
-	# Put the center of the line halfway between
-	# the rod and bobber.
+	# Put the center of the line halfway between the rod and bobber.
 	line.global_position = rod_position + direction / 2.0
 
 	if distance > 0.01:
-		# Assuming the Line mesh is a CylinderMesh oriented
-		# along its Y axis.
+		# Assuming the Line mesh is a CylinderMesh oriented along its Y axis.
 		line.scale.y = distance / 2.0
 
 		# Rotate the line so it points toward the bobber.
