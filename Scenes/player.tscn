@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://c1kd3nia1sami" path="res://Scenes/fishing_rod.tscn" id="2_6t5aa"]
 [ext_resource type="Script" uid="uid://l2pwktve6ik5" path="res://Scripts/hud.gd" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://bwwmghsy1u343" path="res://Scripts/item_slot.gd" id="4_x3wgy"]
+[ext_resource type="Script" uid="uid://omlxms1bl1wu" path="res://crafting_panel.gd" id="5_fkybt"]
+[ext_resource type="Script" uid="uid://olhy7gewxm5r" path="res://recipe_data.gd" id="6_3smsa"]
+[ext_resource type="Resource" uid="uid://dts31p48d72ea" path="res://resources/Recipes/Plank.tres" id="7_8erm5"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xc2g5"]
 
@@ -378,6 +381,222 @@ layout_mode = 2
 script = ExtResource("4_x3wgy")
 
 [node name="Icon" type="TextureRect" parent="HUD/MainInvent/Chest/MarginContainer/GridContainer/ItemSlot8" unique_id=1180537506]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Crafting" type="Panel" parent="HUD/MainInvent" unique_id=1872201823 node_paths=PackedStringArray("input_grid", "output_slot")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = -0.825
+anchor_right = 0.025
+anchor_bottom = -0.825
+offset_left = 436.0
+offset_top = 173.0
+offset_right = 767.0
+offset_bottom = 347.0
+grow_horizontal = 2
+script = ExtResource("5_fkybt")
+recipes = Array[ExtResource("6_3smsa")]([ExtResource("7_8erm5")])
+input_grid = NodePath("MarginContainer/GridContainer")
+output_slot = NodePath("Output slot")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/MainInvent/Crafting" unique_id=568614118]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="GridContainer" type="GridContainer" parent="HUD/MainInvent/Crafting/MarginContainer" unique_id=1742482172]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+columns = 3
+
+[node name="ItemSlot" type="Panel" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer" unique_id=1825579024]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer/ItemSlot" unique_id=1894109440]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemSlot2" type="Panel" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer" unique_id=1579928284]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer/ItemSlot2" unique_id=12136879]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemSlot3" type="Panel" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer" unique_id=925953277]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer/ItemSlot3" unique_id=2080052376]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemSlot4" type="Panel" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer" unique_id=1686468625]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer/ItemSlot4" unique_id=2032227260]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemSlot5" type="Panel" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer" unique_id=1924664027]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer/ItemSlot5" unique_id=1322354594]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemSlot6" type="Panel" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer" unique_id=1153964387]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer/ItemSlot6" unique_id=2081700005]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemSlot7" type="Panel" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer" unique_id=1459125757]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer/ItemSlot7" unique_id=1279436155]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemSlot8" type="Panel" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer" unique_id=1518730172]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer/ItemSlot8" unique_id=1241518299]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ItemSlot9" type="Panel" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer" unique_id=1290235711]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/MarginContainer/GridContainer/ItemSlot9" unique_id=2024475211]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Output slot" type="Panel" parent="HUD/MainInvent/Crafting" unique_id=312450020]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 0
+offset_left = 222.0
+offset_top = 58.0
+offset_right = 272.0
+offset_bottom = 108.0
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/Output slot" unique_id=172027260]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1

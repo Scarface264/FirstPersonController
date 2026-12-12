@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://det4jyqhccg4t"]
+
+[ext_resource type="Script" uid="uid://ch38ypragya8k" path="res://Scripts/Item_data.gd" id="1_0pyl1"]
+[ext_resource type="Texture2D" uid="uid://dxhmood0fkku1" path="res://icon.svg" id="1_731p7"]
+
+[resource]
+script = ExtResource("1_0pyl1")
+name = "Plank"
+icon = ExtResource("1_731p7")
+description = "Plank"
+metadata/_custom_type_script = "uid://ch38ypragya8k"

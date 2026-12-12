@@ -1,6 +1,17 @@
 extends Panel
 class_name InventorySlot
 
+# Emitted whenever the item in this slot changes.
+signal item_changed
+# Emitted (by the OUTPUT slot) after its item was dragged out successfully.
+signal output_taken
+
+# Tick this in the editor on the crafting result slot.
+@export var is_output := false
+
+# Crafting input slots set this to false so a crafted result can't be dropped into the grid.
+var can_receive_output := true
+
 @onready var icon: TextureRect = $Icon
 
 var item_data: ItemData = null
@@ -15,34 +26,60 @@ func set_item(item: ItemData) -> void:
 	else:
 		icon.texture = null
 
+	item_changed.emit()
+
 
 # Start dragging an item.
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if item_data == null:
 		return null
 
-	var preview = duplicate()
-	var container = Control.new()
+	# Build a small icon-only preview (avoids duplicating the whole slot).
+	var preview := TextureRect.new()
+	preview.texture = item_data.icon
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	preview.custom_minimum_size = Vector2(50, 50)
+	preview.size = Vector2(50, 50)
+	preview.position = -preview.size / 2.0
+	preview.modulate = Color(1, 1, 1, 0.6)
 
+	var container := Control.new()
 	container.add_child(preview)
-	preview.position = Vector2(-25, -25)
-	preview.modulate = Color(1, 1, 1, 0.5)
-
 	set_drag_preview(container)
 
 	return self
 
 
-# Check whether another slot can receive this item.
+# Check whether this slot can receive the dragged item.
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
-	return data is InventorySlot and data != self
+	# Nothing can be dropped onto the crafting result slot.
+	if is_output:
+		return false
+
+	if not (data is InventorySlot) or data == self:
+		return false
+
+	var source := data as InventorySlot
+
+	# A crafted result can only go into an EMPTY slot that accepts it.
+	if source.is_output:
+		return item_data == null and can_receive_output
+
+	return true
 
 
-# Swap items between slots.
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	var source = data as InventorySlot
+	var source := data as InventorySlot
 
+	# Taking the crafted result: place it here, then tell the crafting
+	# panel to consume the ingredients.
+	if source.is_output:
+		set_item(source.item_data)
+		source.output_taken.emit()
+		return
+
+	# Normal swap between slots.
 	var temp: ItemData = item_data
-
 	set_item(source.item_data)
 	source.set_item(temp)
