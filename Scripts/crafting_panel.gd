@@ -1,5 +1,6 @@
 extends Control
 class_name CraftingPanel
+#MUST ADD ALL RECIPES TO RECIPES ARRAY BELOW
 
 # Assign these in the inspector.
 @export var recipes: Array[RecipeData] = []
@@ -30,20 +31,13 @@ func update_result() -> void:
 
 
 func find_recipe() -> RecipeData:
-	var names: Array[String] = []
+	# One entry per slot, in grid order ("" = empty).
+	var grid_names: Array[String] = []
 	for slot in input_slots:
-		if slot.item_data != null:
-			names.append(slot.item_data.name)
-
-	if names.is_empty():
-		return null
-
-	names.sort()
+		grid_names.append(slot.item_data.name if slot.item_data != null else "")
 
 	for recipe in recipes:
-		if recipe == null or recipe.result == null:
-			continue
-		if recipe.get_ingredient_names() == names:
+		if recipe != null and recipe.matches(grid_names, input_grid.columns):
 			return recipe
 
 	return null

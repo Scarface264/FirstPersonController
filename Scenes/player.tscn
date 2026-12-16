@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://c1kd3nia1sami" path="res://Scenes/fishing_rod.tscn" id="2_6t5aa"]
 [ext_resource type="Script" uid="uid://l2pwktve6ik5" path="res://Scripts/hud.gd" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://bwwmghsy1u343" path="res://Scripts/item_slot.gd" id="4_x3wgy"]
-[ext_resource type="Script" uid="uid://omlxms1bl1wu" path="res://crafting_panel.gd" id="5_fkybt"]
-[ext_resource type="Script" uid="uid://olhy7gewxm5r" path="res://recipe_data.gd" id="6_3smsa"]
+[ext_resource type="Script" uid="uid://omlxms1bl1wu" path="res://Scripts/crafting_panel.gd" id="5_fkybt"]
+[ext_resource type="Script" uid="uid://olhy7gewxm5r" path="res://Scripts/recipe_data.gd" id="6_3smsa"]
 [ext_resource type="Resource" uid="uid://dts31p48d72ea" path="res://resources/Recipes/Plank.tres" id="7_8erm5"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xc2g5"]

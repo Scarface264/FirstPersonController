@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ch38ypragya8k" path="res://Scripts/Item_data.gd" id="1_gt3uy"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gt3uy"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+[sub_resource type="Gradient" id="Gradient_s6k0a"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7dp3o"]
+gradient = SubResource("Gradient_s6k0a")
+fill_from = Vector2(0.0665529, 0.9095563)
+fill_to = Vector2(0.18600683, 1)
 
 [resource]
 script = ExtResource("1_gt3uy")
-name = "Wod"
-icon = SubResource("CompressedTexture2D_gt3uy")
+name = "Wood"
+icon = SubResource("GradientTexture2D_7dp3o")
 description = "Woody"
 metadata/_custom_type_script = "uid://ch38ypragya8k"

@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="RecipeData" format=3 uid="uid://dts31p48d72ea"]
 
 [ext_resource type="Script" uid="uid://ch38ypragya8k" path="res://Scripts/Item_data.gd" id="1_x42o5"]
-[ext_resource type="Script" uid="uid://olhy7gewxm5r" path="res://recipe_data.gd" id="2_3g7qw"]
 [ext_resource type="Resource" uid="uid://d0q2rc3cr0bwx" path="res://resources/Items/wood.tres" id="2_o4o8i"]
 [ext_resource type="Resource" uid="uid://det4jyqhccg4t" path="res://resources/Items/Plank.tres" id="3_mg3sa"]
+[ext_resource type="Script" uid="uid://olhy7gewxm5r" path="res://Scripts/recipe_data.gd" id="4_o4o8i"]
 
 [resource]
-script = ExtResource("2_3g7qw")
+script = ExtResource("4_o4o8i")
 recipe_name = "Plank"
-ingredients = Array[ExtResource("1_x42o5")]([ExtResource("2_o4o8i"), ExtResource("2_o4o8i")])
 result = ExtResource("3_mg3sa")
+ingredients = Array[ExtResource("1_x42o5")]([ExtResource("2_o4o8i"), ExtResource("2_o4o8i")])
 metadata/_custom_type_script = "uid://olhy7gewxm5r"
