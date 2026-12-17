@@ -1,8 +1,10 @@
-res://Scenes/player.tscn
+res://Scenes/World.tscn
 res://Shader/outline.gdshader
 res://resources/Items/wood.tres
-res://Scenes/World.tscn
-res://resources/Items/Plank.tres
 res://resources/Recipes/Plank.tres
-res://Scripts/crafting_panel.gd
-res://Scripts/recipe_data.gd
+res://Scripts/Item_data.gd
+res://Scenes/player.tscn
+res://Scenes/hot_bar.gd
+res://Scripts/hud.gd
+res://Scripts/Player.gd
+res://resources/Items/fishing_rod.tres

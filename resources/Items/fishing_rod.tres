@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cl5t6grrbhfnt"]
+
+[ext_resource type="PackedScene" uid="uid://c1kd3nia1sami" path="res://Scenes/fishing_rod.tscn" id="1_8husi"]
+[ext_resource type="Script" uid="uid://ch38ypragya8k" path="res://Scripts/Item_data.gd" id="1_mu4xw"]
+
+[sub_resource type="Gradient" id="Gradient_3md64"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8husi"]
+gradient = SubResource("Gradient_3md64")
+fill_to = Vector2(0.10409556, 0.11433447)
+
+[resource]
+script = ExtResource("1_mu4xw")
+name = "Fishin rod"
+icon = SubResource("GradientTexture2D_8husi")
+equippable = true
+held_scene = ExtResource("1_8husi")
+metadata/_custom_type_script = "uid://ch38ypragya8k"

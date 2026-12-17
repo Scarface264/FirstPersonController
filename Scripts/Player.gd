@@ -27,6 +27,10 @@ var current_target: Node = null
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var raycast: RayCast3D = $Head/Camera3D/RayCast3D
 
+# Where the equipped item appears.
+@onready var hand: Node3D = $Head/Camera3D/Hand
+var held_instance: Node = null
+
 # Remember the camera's editor position so head bob is an offset, not an overwrite.
 var camera_base_pos := Vector3.ZERO
 
@@ -35,6 +39,13 @@ func _ready() -> void:
 	add_to_group("player")
 	camera_base_pos = camera.transform.origin
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+	# Wait a frame so the HUD/hotbar exist regardless of load order.
+	await get_tree().process_frame
+	var hotbar := get_tree().get_first_node_in_group("hotbar") as Hotbar
+	if hotbar != null:
+		hotbar.held_item_changed.connect(_on_held_item_changed)
+		_on_held_item_changed(hotbar.get_selected_item())
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -108,6 +119,23 @@ func _headbob(time: float) -> Vector3:
 	pos.x = cos(time * BOB_FREQ / 2.0) * BOB_AMP
 	return pos
 
+
+# ---------- Equipping ----------
+
+# Called by the hotbar whenever the selected slot's item changes.
+func _on_held_item_changed(item: ItemData) -> void:
+	# Remove whatever was in hand.
+	if is_instance_valid(held_instance):
+		held_instance.queue_free()
+		held_instance = null
+
+	# Hold the new item, if it can be equipped.
+	if item != null and item.equippable and item.held_scene != null:
+		held_instance = item.held_scene.instantiate()
+		hand.add_child(held_instance)
+
+
+# ---------- Interaction ----------
 
 func update_interaction_target() -> void:
 	var new_target: Node = null

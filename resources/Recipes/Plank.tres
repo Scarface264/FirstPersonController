@@ -10,4 +10,7 @@ script = ExtResource("4_o4o8i")
 recipe_name = "Plank"
 result = ExtResource("3_mg3sa")
 ingredients = Array[ExtResource("1_x42o5")]([ExtResource("2_o4o8i"), ExtResource("2_o4o8i")])
+shaped = true
+pattern_columns = 2
+pattern = Array[ExtResource("1_x42o5")]([null, ExtResource("2_o4o8i"), ExtResource("2_o4o8i"), null])
 metadata/_custom_type_script = "uid://olhy7gewxm5r"

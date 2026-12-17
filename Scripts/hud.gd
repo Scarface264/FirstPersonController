@@ -7,6 +7,8 @@ extends CanvasLayer
 @onready var inventory_grid: GridContainer = $MainInvent/Inventory/MarginContainer/GridContainer
 @onready var chest_grid: GridContainer = $MainInvent/Chest/MarginContainer/GridContainer
 
+@onready var hotbar: Hotbar = get_node_or_null("Hotbar")
+
 var slots: Array[InventorySlot] = []
 var chest_slots: Array[InventorySlot] = []
 
@@ -19,7 +21,7 @@ func _ready() -> void:
 
 	main_invent.hide()
 	chest_invent.hide()
-
+	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	# Collect player inventory slots.
@@ -31,7 +33,7 @@ func _ready() -> void:
 	for child in chest_grid.get_children():
 		if child is InventorySlot:
 			chest_slots.append(child)
-
+	
 
 func _exit_tree() -> void:
 	# Don't lose chest contents if the HUD is removed (scene change, etc.).
@@ -90,15 +92,19 @@ func close_inventory_ui() -> void:
 	set_ui_open(false)
 
 
-func add_item(item: ItemData) -> void:
+func add_item(item: ItemData) -> bool:
 	for slot in slots:
 		if slot.item_data == null:
 			slot.set_item(item)
 			print("Added to inventory: ", item.name)
-			return
+			return true
+
+	if hotbar != null and hotbar.add_item(item):
+		print("Added to hotbar: ", item.name)
+		return true
 
 	print("Inventory is full!")
-
+	return false
 
 # ---------- Chest ----------
 
