@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cmcmp3nbcyt38"]
 
 [ext_resource type="Script" uid="uid://oh8l3b7elm2t" path="res://Scripts/Player.gd" id="1_cvnsp"]
+[ext_resource type="Script" uid="uid://dx5bes5obrhat" path="res://Scenes/placement.gd" id="2_8erm5"]
 [ext_resource type="Script" uid="uid://l2pwktve6ik5" path="res://Scripts/hud.gd" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://ev7dgk6nnkle" path="res://Scenes/hot_bar.gd" id="4_8erm5"]
 [ext_resource type="Script" uid="uid://bwwmghsy1u343" path="res://Scripts/item_slot.gd" id="4_x3wgy"]
@@ -16,6 +17,9 @@
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_cvnsp")
+
+[node name="Placement" type="Node" parent="." unique_id=981354634]
+script = ExtResource("2_8erm5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1887525909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

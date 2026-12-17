@@ -50,7 +50,12 @@ func is_ui_locked() -> bool:
 		player = get_tree().get_first_node_in_group("player")
 	return is_instance_valid(player) and player.input_locked
 
-
+func get_hud() -> Node:
+	if not is_instance_valid(inventory_hud):
+		inventory_hud = get_tree().get_first_node_in_group("hud")
+	return inventory_hud
+	
+	
 func _process(_delta):
 	# Cast when the player presses the cast button (and no UI is open).
 	if Input.is_action_just_pressed("cast") and not is_cast and not is_ui_locked():
@@ -193,9 +198,10 @@ func finish_reel():
 		var item_data = caught_object.get("item_data")
 
 		if item_data is ItemData:
-			if is_instance_valid(inventory_hud):
-				inventory_hud.add_item(item_data)
-				print("Caught: ", item_data.name)
+			var hud := get_hud()
+			if hud != null:
+				if not hud.add_item(item_data):
+					print("Inventory full, couldn't keep: ", item_data.name)
 			else:
 				print("Inventory HUD is missing!")
 		else:

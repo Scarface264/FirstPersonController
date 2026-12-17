@@ -23,6 +23,8 @@ var input_locked := false
 # Object we're currently looking at (chest, etc.)
 var current_target: Node = null
 
+@onready var placement: Placement = $Placement
+
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var raycast: RayCast3D = $Head/Camera3D/RayCast3D
@@ -124,16 +126,15 @@ func _headbob(time: float) -> Vector3:
 
 # Called by the hotbar whenever the selected slot's item changes.
 func _on_held_item_changed(item: ItemData) -> void:
-	# Remove whatever was in hand.
+	placement.set_item(item)   # <-- add this
+
 	if is_instance_valid(held_instance):
 		held_instance.queue_free()
 		held_instance = null
 
-	# Hold the new item, if it can be equipped.
 	if item != null and item.equippable and item.held_scene != null:
 		held_instance = item.held_scene.instantiate()
 		hand.add_child(held_instance)
-
 
 # ---------- Interaction ----------
 

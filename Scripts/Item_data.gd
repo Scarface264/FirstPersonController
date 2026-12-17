@@ -5,10 +5,17 @@ class_name ItemData
 @export var icon: Texture2D
 @export var description: String = ""
 
+@export_group("Equipping")
 # Equippable items show something in the player's hand when selected on the hotbar.
 @export var equippable: bool = false
 # The scene that appears in the player's hand (a fishing rod, sword model, etc.)
 @export var held_scene: PackedScene
+
+@export_group("Placing")
+# Placeable items can be placed in the world while held on the hotbar.
+@export var placeable: bool = false
+# The scene that gets placed (a chest, a table, etc.)
+@export var placeable_scene: PackedScene
 
 
 func _init(p_name: String = "", p_description: String = "", p_icon: Texture2D = null):

@@ -18,16 +18,20 @@ points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5
 script = ExtResource("1_0g2t2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=76007591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_hx1nv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=380612109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("ConvexPolygonShape3D_j7xdx")
 
 [node name="Crate" type="RigidBody3D" parent="." unique_id=1957087075 groups=["catchable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15785325, 0.4410535, -0.9445221)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15785325, 0.5, -0.9445221)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Crate" unique_id=463775301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("BoxMesh_kp7iv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Crate" unique_id=1536326043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("ConvexPolygonShape3D_c150f")

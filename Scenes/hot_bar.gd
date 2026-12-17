@@ -29,7 +29,8 @@ func _ready() -> void:
 
 	# TEMP: test item for slot 1
 	slots[0].set_item(preload("res://resources/Items/fishing_rod.tres"))
-
+	slots[1].set_item(preload("res://resources/Items/chest_item.tres"))
+	
 	_update_highlight()
 	_last_held = get_selected_item()
 
@@ -86,3 +87,8 @@ func _refresh_held() -> void:
 	if item != _last_held:
 		_last_held = item
 		held_item_changed.emit(item)
+		
+# Remove the item in the selected slot (used when it gets placed).
+func consume_selected() -> void:
+	if not slots.is_empty():
+		slots[selected_index].set_item(null)

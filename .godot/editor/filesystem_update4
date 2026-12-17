@@ -8,3 +8,8 @@ res://Scenes/hot_bar.gd
 res://Scripts/hud.gd
 res://Scripts/Player.gd
 res://resources/Items/fishing_rod.tres
+res://Scenes/placement.gd
+res://resources/Items/chest_item.tres
+res://Scenes/bag.tscn
+res://Scenes/test_zombie.tscn
+res://Scripts/fishing_rod.gd

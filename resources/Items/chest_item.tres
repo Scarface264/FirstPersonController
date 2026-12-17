@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://p047cjla8f3l"]
+
+[ext_resource type="PackedScene" uid="uid://dhjmwcuty2tba" path="res://Scenes/bag.tscn" id="1_8a7a1"]
+[ext_resource type="Script" uid="uid://ch38ypragya8k" path="res://Scripts/Item_data.gd" id="1_wjbc3"]
+
+[sub_resource type="Gradient" id="Gradient_xdb6m"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8a7a1"]
+gradient = SubResource("Gradient_xdb6m")
+fill_from = Vector2(0.91638225, 0.07337884)
+
+[resource]
+script = ExtResource("1_wjbc3")
+name = "Chest"
+icon = SubResource("GradientTexture2D_8a7a1")
+equippable = true
+held_scene = ExtResource("1_8a7a1")
+placeable = true
+placeable_scene = ExtResource("1_8a7a1")
+metadata/_custom_type_script = "uid://ch38ypragya8k"
