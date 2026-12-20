@@ -29,6 +29,8 @@ var current_target: Node = null
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var raycast: RayCast3D = $Head/Camera3D/RayCast3D
 
+@onready var consumer: Consumer = $Consumer
+
 # Where the equipped item appears.
 @onready var hand: Node3D = $Head/Camera3D/Hand
 var held_instance: Node = null
@@ -127,7 +129,7 @@ func _headbob(time: float) -> Vector3:
 # Called by the hotbar whenever the selected slot's item changes.
 func _on_held_item_changed(item: ItemData) -> void:
 	placement.set_item(item)   # <-- add this
-
+	consumer.set_item(item)   # <-- add this
 	if is_instance_valid(held_instance):
 		held_instance.queue_free()
 		held_instance = null

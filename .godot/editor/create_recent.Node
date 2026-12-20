@@ -1,8 +1,10 @@
-Path3D
 Node
+ProgressBar
+VBoxContainer
+Control
+Path3D
 Marker3D
 Node3D
-Control
 GridContainer
 Panel
 HBoxContainer
@@ -10,5 +12,3 @@ CenterContainer
 RayCast3D
 MeshInstance3D
 RigidBody3D
-MarginContainer
-TextureRect

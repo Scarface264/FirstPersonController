@@ -4,22 +4,46 @@
 [ext_resource type="Script" uid="uid://dx5bes5obrhat" path="res://Scripts/placement.gd" id="2_8erm5"]
 [ext_resource type="Script" uid="uid://l2pwktve6ik5" path="res://Scripts/hud.gd" id="3_fkybt"]
 [ext_resource type="Script" uid="uid://ev7dgk6nnkle" path="res://Scripts/hot_bar.gd" id="4_8erm5"]
+[ext_resource type="Script" uid="uid://d0sgc75tg8m8d" path="res://Scenes/consumer.gd" id="4_gymyn"]
 [ext_resource type="Script" uid="uid://bwwmghsy1u343" path="res://Scripts/item_slot.gd" id="4_x3wgy"]
 [ext_resource type="Script" uid="uid://omlxms1bl1wu" path="res://Scripts/crafting_panel.gd" id="5_fkybt"]
 [ext_resource type="Script" uid="uid://olhy7gewxm5r" path="res://Scripts/recipe_data.gd" id="6_3smsa"]
 [ext_resource type="Resource" uid="uid://dts31p48d72ea" path="res://resources/Recipes/Plank.tres" id="7_8erm5"]
+[ext_resource type="Script" uid="uid://r2y7ucgiimnp" path="res://Scenes/stats.gd" id="9_f1ek2"]
+[ext_resource type="Script" uid="uid://w714s7ilgou4" path="res://Scenes/stats_bars.gd" id="10_tx1dd"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xc2g5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wydro"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tx1dd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gymyn"]
+bg_color = Color(0.54509807, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pu2lt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukyrk"]
+bg_color = Color(1, 0.7529412, 0.40392157, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dp3o"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4iuc"]
+bg_color = Color(0.3137255, 0.8745098, 1, 1)
 
 [node name="Player" type="CharacterBody3D" unique_id=277964587]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_cvnsp")
 
+[node name="Stats" type="Node" parent="." unique_id=728554178]
+script = ExtResource("9_f1ek2")
+
 [node name="Placement" type="Node" parent="." unique_id=981354634]
 script = ExtResource("2_8erm5")
+
+[node name="Consumer" type="Node" parent="." unique_id=731551022]
+script = ExtResource("4_gymyn")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1887525909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -52,9 +76,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -222.0
-offset_top = -63.0
+offset_left = -221.99994
+offset_top = -99.99994
 offset_right = 222.0
+offset_bottom = -37.0
 grow_horizontal = 2
 grow_vertical = 0
 scale = Vector2(1.5003018, 1.5004382)
@@ -785,3 +810,47 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
+
+[node name="StatsBars" type="Control" parent="HUD" unique_id=1753066879 node_paths=PackedStringArray("health_bar", "hunger_bar", "water_bar")]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_right = 40.0
+offset_bottom = -70.0
+grow_vertical = 0
+script = ExtResource("10_tx1dd")
+health_bar = NodePath("VBoxContainer/HealthBar")
+hunger_bar = NodePath("VBoxContainer/HungerBar")
+water_bar = NodePath("VBoxContainer/WaterBar")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/StatsBars" unique_id=254657325]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/StatsBars/VBoxContainer" unique_id=1873293061]
+custom_minimum_size = Vector2(300, 32)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9009085, 0.9774217, 0.86933804, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_tx1dd")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gymyn")
+show_percentage = false
+
+[node name="HungerBar" type="ProgressBar" parent="HUD/StatsBars/VBoxContainer" unique_id=1684967234]
+custom_minimum_size = Vector2(300, 32)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_pu2lt")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ukyrk")
+show_percentage = false
+
+[node name="WaterBar" type="ProgressBar" parent="HUD/StatsBars/VBoxContainer" unique_id=1422051656]
+custom_minimum_size = Vector2(300, 32)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_7dp3o")
+theme_override_styles/fill = SubResource("StyleBoxFlat_h4iuc")
+show_percentage = false

@@ -17,6 +17,13 @@ class_name ItemData
 # The scene that gets placed (a chest, a table, etc.)
 @export var placeable_scene: PackedScene
 
+@export_group("Consuming")
+# Consumable items are eaten or drunk (right-click while held on the hotbar).
+@export var consumable: bool = false
+@export var hunger_restore: float = 0.0
+@export var water_restore: float = 0.0
+@export var health_restore: float = 0.0
+
 
 func _init(p_name: String = "", p_description: String = "", p_icon: Texture2D = null):
 	name = p_name

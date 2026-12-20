@@ -128,7 +128,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2342525, 1.1902423, 4.5586
 
 [node name="Spawner2" parent="." unique_id=429274950 instance=ExtResource("10_kn06e")]
 spawn_at = null
-height_offset = 0.0
 max_alive = null
 initial_spawn = null
 enabled = null
