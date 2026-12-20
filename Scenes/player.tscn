@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cmcmp3nbcyt38"]
 
 [ext_resource type="Script" uid="uid://oh8l3b7elm2t" path="res://Scripts/Player.gd" id="1_cvnsp"]
-[ext_resource type="Script" uid="uid://dx5bes5obrhat" path="res://Scenes/placement.gd" id="2_8erm5"]
+[ext_resource type="Script" uid="uid://dx5bes5obrhat" path="res://Scripts/placement.gd" id="2_8erm5"]
 [ext_resource type="Script" uid="uid://l2pwktve6ik5" path="res://Scripts/hud.gd" id="3_fkybt"]
-[ext_resource type="Script" uid="uid://ev7dgk6nnkle" path="res://Scenes/hot_bar.gd" id="4_8erm5"]
+[ext_resource type="Script" uid="uid://ev7dgk6nnkle" path="res://Scripts/hot_bar.gd" id="4_8erm5"]
 [ext_resource type="Script" uid="uid://bwwmghsy1u343" path="res://Scripts/item_slot.gd" id="4_x3wgy"]
 [ext_resource type="Script" uid="uid://omlxms1bl1wu" path="res://Scripts/crafting_panel.gd" id="5_fkybt"]
 [ext_resource type="Script" uid="uid://olhy7gewxm5r" path="res://Scripts/recipe_data.gd" id="6_3smsa"]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cxwvdudxbb2pa"]
+
+[ext_resource type="Script" uid="uid://dphuj56ekqd1b" path="res://Scripts/spawner.gd" id="1_2bop2"]
+[ext_resource type="PackedScene" uid="uid://cp1e4t6hhiuyy" path="res://Scenes/test_zombie.tscn" id="2_mdv8j"]
+
+[node name="Spawner" type="Node3D" unique_id=1550370359]
+script = ExtResource("1_2bop2")
+enemy_scenes = Array[PackedScene]([ExtResource("2_mdv8j")])
+spawn_interval = 2.0

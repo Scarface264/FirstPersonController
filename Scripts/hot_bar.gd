@@ -27,7 +27,7 @@ func _ready() -> void:
 			slot.item_changed.connect(_refresh_held)
 			slots.append(slot)
 
-	# TEMP: test item for slot 1
+	# TEMP: test item for slots
 	slots[0].set_item(preload("res://resources/Items/fishing_rod.tres"))
 	slots[1].set_item(preload("res://resources/Items/chest_item.tres"))
 	
