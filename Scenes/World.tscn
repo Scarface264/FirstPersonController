@@ -126,8 +126,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.432849, 1.0953717, 2.76067
 [node name="Bag2" parent="." unique_id=980313417 instance=ExtResource("8_q2d71")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2342525, 1.1902423, 4.558621)
 
-[node name="Spawner2" parent="." unique_id=429274950 node_paths=PackedStringArray("paths") instance=ExtResource("10_kn06e")]
-paths = [NodePath("../Path3D2")]
+[node name="Spawner2" parent="." unique_id=429274950 instance=ExtResource("10_kn06e")]
 spawn_at = null
 height_offset = 0.0
 max_alive = null
