@@ -76,6 +76,7 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.818795, 4.6277814, 1.2086521)
 
 [node name="Crate hold" type="Node3D" parent="." unique_id=2143751048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.364061, 0.7074175, 8.808428)
 
 [node name="Crate" type="RigidBody3D" parent="Crate hold" unique_id=626516200 groups=["catchable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8609705, 7.4676743, 6.7965)
@@ -105,7 +106,7 @@ mesh = SubResource("BoxMesh_hx1nv")
 shape = SubResource("ConvexPolygonShape3D_45d1s")
 
 [node name="Path3D" type="Path3D" parent="." unique_id=59644676]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.006508, -9.536743e-07, -0.20678234)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.171978, -9.536743e-07, 8.668302)
 curve = SubResource("Curve3D_45d1s")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=1126268574]
@@ -121,12 +122,14 @@ transform = Transform3D(1, 0, 0, 8.881784e-16, 1, -6.217249e-15, 2.9802322e-08, 
 item_data = ExtResource("7_q2d71")
 
 [node name="Bag" parent="." unique_id=1197400969 instance=ExtResource("8_q2d71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.432849, 1.0953717, 2.760676)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2092333, 1.0953717, 19.158731)
 
 [node name="Bag2" parent="." unique_id=980313417 instance=ExtResource("8_q2d71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2342525, 1.1902423, 4.558621)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1669087, 1.1902423, 11.165033)
 
-[node name="Spawner2" parent="." unique_id=429274950 instance=ExtResource("10_kn06e")]
+[node name="Spawner2" parent="." unique_id=429274950 node_paths=PackedStringArray("paths") instance=ExtResource("10_kn06e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.709093, 0, -13.238256)
+paths = [NodePath("../Path3D2")]
 spawn_at = null
 max_alive = null
 initial_spawn = null
@@ -134,4 +137,5 @@ enabled = null
 player_distance_limit = null
 
 [node name="Path3D2" type="Path3D" parent="." unique_id=856700951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.104689, -1.9073486e-06, -15.067026)
 curve = SubResource("Curve3D_kn06e")
