@@ -3,7 +3,7 @@ extends RigidBody3D
 @export var speed := 5.0
 @export var item_data: ItemData
 
-@onready var backpack: RigidBody3D = $Crate
+@onready var backpack: RigidBody3D = $BackBag
 @onready var zombie: RigidBody3D =$"."
 
 

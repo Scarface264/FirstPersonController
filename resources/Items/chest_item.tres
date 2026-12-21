@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://p047cjla8f3l"]
 
-[ext_resource type="PackedScene" uid="uid://dhjmwcuty2tba" path="res://Scenes/bag.tscn" id="1_8a7a1"]
+[ext_resource type="PackedScene" uid="uid://dhjmwcuty2tba" path="res://Scenes/chest.tscn" id="1_8a7a1"]
 [ext_resource type="Script" uid="uid://ch38ypragya8k" path="res://Scripts/Item_data.gd" id="1_wjbc3"]
 
 [sub_resource type="Gradient" id="Gradient_xdb6m"]

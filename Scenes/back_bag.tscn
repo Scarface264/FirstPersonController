@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b234i0ovaqa28"]
+
+[ext_resource type="Script" uid="uid://cw1us0ybfo3um" path="res://Scripts/back_bag.gd" id="1_cj3ay"]
+[ext_resource type="Material" uid="uid://b122sws3pt7w7" path="res://Materials/Red.tres" id="1_kf3wu"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_kp7iv"]
+material = ExtResource("1_kf3wu")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cj3ay"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5)
+
+[node name="BackBag" type="RigidBody3D" unique_id=631772416 groups=["catchable"]]
+script = ExtResource("1_cj3ay")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=547822676]
+mesh = SubResource("BoxMesh_kp7iv")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=823908809]
+shape = SubResource("ConvexPolygonShape3D_cj3ay")

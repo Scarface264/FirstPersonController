@@ -8,7 +8,7 @@
 [ext_resource type="Resource" uid="uid://d0q2rc3cr0bwx" path="res://resources/Items/wood.tres" id="7_q2d71"]
 [ext_resource type="Resource" uid="uid://p047cjla8f3l" path="res://resources/Items/chest_item.tres" id="7_uo7di"]
 [ext_resource type="PackedScene" uid="uid://cp1e4t6hhiuyy" path="res://Scenes/test_zombie.tscn" id="7_y7y61"]
-[ext_resource type="PackedScene" uid="uid://dhjmwcuty2tba" path="res://Scenes/bag.tscn" id="8_q2d71"]
+[ext_resource type="PackedScene" uid="uid://dhjmwcuty2tba" path="res://Scenes/chest.tscn" id="8_q2d71"]
 [ext_resource type="PackedScene" uid="uid://cxwvdudxbb2pa" path="res://Scenes/spawner.tscn" id="10_kn06e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5lq0h"]
@@ -121,12 +121,6 @@ item_data = ExtResource("7_uo7di")
 transform = Transform3D(1, 0, 0, 8.881784e-16, 1, -6.217249e-15, 2.9802322e-08, 1.7763568e-15, 1, -0.5258112, 2.3515895e-08, -0.43972206)
 item_data = ExtResource("7_q2d71")
 
-[node name="Bag" parent="." unique_id=1197400969 instance=ExtResource("8_q2d71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2092333, 1.0953717, 19.158731)
-
-[node name="Bag2" parent="." unique_id=980313417 instance=ExtResource("8_q2d71")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1669087, 1.1902423, 11.165033)
-
 [node name="Spawner2" parent="." unique_id=429274950 node_paths=PackedStringArray("paths") instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.709093, 0, -13.238256)
 paths = [NodePath("../Path3D2")]
@@ -139,3 +133,6 @@ player_distance_limit = null
 [node name="Path3D2" type="Path3D" parent="." unique_id=856700951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.104689, -1.9073486e-06, -15.067026)
 curve = SubResource("Curve3D_kn06e")
+
+[node name="Chest" parent="." unique_id=1197400969 instance=ExtResource("8_q2d71")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.453491, 1.4010992, 18.349773)
