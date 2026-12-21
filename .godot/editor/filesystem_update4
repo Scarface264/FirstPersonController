@@ -12,3 +12,4 @@ res://Scenes/test_zombie.tscn
 res://Scripts/test_zombie.gd
 res://Scenes/day_night_cycle.gd
 res://Scenes/clock_label.gd
+res://Scripts/back_bag.gd
