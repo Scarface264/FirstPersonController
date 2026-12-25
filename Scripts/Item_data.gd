@@ -14,7 +14,7 @@ class_name ItemData
 @export_group("Placing")
 # Placeable items can be placed in the world while held on the hotbar.
 @export var placeable: bool = false
-# The scene that gets placed (a chest, a table, etc.)
+# The scene that gets placed (a chest, a table, a furnace, etc.)
 @export var placeable_scene: PackedScene
 
 @export_group("Consuming")
@@ -23,6 +23,10 @@ class_name ItemData
 @export var hunger_restore: float = 0.0
 @export var water_restore: float = 0.0
 @export var health_restore: float = 0.0
+
+@export_group("Fuel")
+# How many seconds this item burns in a furnace. 0 = not a fuel.
+@export var fuel_time: float = 0.0
 
 
 func _init(p_name: String = "", p_description: String = "", p_icon: Texture2D = null):

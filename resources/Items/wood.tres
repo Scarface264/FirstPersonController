@@ -14,4 +14,5 @@ script = ExtResource("1_gt3uy")
 name = "Wood"
 icon = SubResource("GradientTexture2D_7dp3o")
 description = "Woody"
+fuel_time = 20.0
 metadata/_custom_type_script = "uid://ch38ypragya8k"

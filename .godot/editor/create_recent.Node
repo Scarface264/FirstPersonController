@@ -1,6 +1,9 @@
+OmniLight3D
+ProgressBar
+MeshInstance3D
+StaticBody3D
 Label
 Node
-ProgressBar
 VBoxContainer
 Control
 Path3D
@@ -10,6 +13,3 @@ GridContainer
 Panel
 HBoxContainer
 CenterContainer
-RayCast3D
-MeshInstance3D
-RigidBody3D

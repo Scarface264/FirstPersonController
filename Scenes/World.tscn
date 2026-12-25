@@ -2,6 +2,7 @@
 
 [ext_resource type="Material" uid="uid://b4s0xnt1f6lia" path="res://Materials/Green.tres" id="1_o5nrg"]
 [ext_resource type="Script" uid="uid://hxl5l0rh7kj7" path="res://Scripts/world.gd" id="1_y7y61"]
+[ext_resource type="PackedScene" uid="uid://c67w48lip38la" path="res://furnace.tscn" id="3_ti1bm"]
 [ext_resource type="PackedScene" uid="uid://cmcmp3nbcyt38" path="res://Scenes/player.tscn" id="4_uo7di"]
 [ext_resource type="Material" uid="uid://p2nkjd3ge3qm" path="res://Materials/Blue.tres" id="5_te4rd"]
 [ext_resource type="Script" uid="uid://qsqxut731f8b" path="res://Scripts/path_follow_3d.gd" id="6_y7y61"]
@@ -54,6 +55,8 @@ script = ExtResource("11_7yo87")
 time_scale = 10.0
 sun = NodePath("../Map/DirectionalLight3D")
 world_environment = NodePath("../Map/WorldEnvironment")
+
+[node name="furnace" parent="DayNightCycle" unique_id=1747417966 instance=ExtResource("3_ti1bm")]
 
 [node name="Map" type="Node3D" parent="." unique_id=1777326484]
 

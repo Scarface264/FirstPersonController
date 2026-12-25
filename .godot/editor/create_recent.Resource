@@ -1,3 +1,4 @@
+SmeltRecipe
 ItemData
 RecipeData
 Resource

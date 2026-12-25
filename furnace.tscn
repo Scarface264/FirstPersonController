@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c67w48lip38la"]
+
+[ext_resource type="Script" uid="uid://botjobpoib5cx" path="res://furnace.gd" id="1_5qg16"]
+[ext_resource type="Script" uid="uid://dye3i2e2kp8kp" path="res://smelt_recipe.gd" id="2_70vc4"]
+[ext_resource type="Resource" uid="uid://co3mrlj7pbag8" path="res://resources/SmeltRecipes/Aluminum_scrap.tres" id="3_gvx8l"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_hx1nv"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nmvyr"]
+points = PackedVector3Array(-0.5, -0.5, -0.5, 0.014651676, 0.47069666, 0.47069666, 0.073521286, 0.35295743, 0.47060993, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.014651676, 0.47069666, -0.47069666, 0.5, -0.5, 0.5, -0.014651676, 0.47069666, 0.47069666, 0.014651676, 0.47069666, -0.47069666)
+
+[node name="furnace" type="StaticBody3D" unique_id=1747417966 node_paths=PackedStringArray("fire_node")]
+script = ExtResource("1_5qg16")
+recipes = Array[ExtResource("2_70vc4")]([ExtResource("3_gvx8l")])
+fire_node = NodePath("OmniLight3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1894609829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("PrismMesh_hx1nv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2067152453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("ConvexPolygonShape3D_nmvyr")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1447035546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+light_color = Color(0.9390867, 0.5282436, 0.21014997, 1)
+light_energy = 6.099
+omni_range = 1.4259145

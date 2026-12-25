@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://dts31p48d72ea" path="res://resources/Recipes/Plank.tres" id="7_8erm5"]
 [ext_resource type="Script" uid="uid://r2y7ucgiimnp" path="res://Scripts/stats.gd" id="9_f1ek2"]
 [ext_resource type="Script" uid="uid://w714s7ilgou4" path="res://Scripts/stats_bars.gd" id="10_tx1dd"]
+[ext_resource type="Script" uid="uid://drdr556hgstfq" path="res://Scenes/furnace_panel.gd" id="12_ukyrk"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xc2g5"]
 
@@ -808,6 +809,111 @@ offset_bottom = 108.0
 script = ExtResource("4_x3wgy")
 
 [node name="Icon" type="TextureRect" parent="HUD/MainInvent/Crafting/Output slot" unique_id=172027260]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Furnace" type="Panel" parent="HUD/MainInvent" unique_id=1199539193 node_paths=PackedStringArray("input_slot", "fuel_slot", "output_slot", "smelt_bar", "fire_bar")]
+custom_minimum_size = Vector2(300, 200)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = -0.825
+anchor_right = 0.025
+anchor_bottom = -0.825
+offset_left = 1202.0
+offset_top = 194.0
+offset_right = 1372.0
+offset_bottom = 394.0
+grow_horizontal = 2
+script = ExtResource("12_ukyrk")
+input_slot = NodePath("MarginContainer/GridContainer/Input")
+fuel_slot = NodePath("MarginContainer/GridContainer/FuelSlot")
+output_slot = NodePath("MarginContainer/GridContainer/Output")
+smelt_bar = NodePath("SmeltBar")
+fire_bar = NodePath("FireBar")
+
+[node name="FireBar" type="ProgressBar" parent="HUD/MainInvent/Furnace" unique_id=669874250]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 77.0
+offset_right = 223.0
+offset_bottom = 104.0
+
+[node name="SmeltBar" type="ProgressBar" parent="HUD/MainInvent/Furnace" unique_id=1230731742]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 134.0
+offset_right = 221.0
+offset_bottom = 161.0
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/MainInvent/Furnace" unique_id=157871923]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 0
+offset_top = 5.0
+offset_right = 170.0
+offset_bottom = 65.0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="GridContainer" type="GridContainer" parent="HUD/MainInvent/Furnace/MarginContainer" unique_id=1887584208]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+
+[node name="Input" type="Panel" parent="HUD/MainInvent/Furnace/MarginContainer/GridContainer" unique_id=190815021]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Furnace/MarginContainer/GridContainer/Input" unique_id=441246295]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="FuelSlot" type="Panel" parent="HUD/MainInvent/Furnace/MarginContainer/GridContainer" unique_id=1190302156]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Furnace/MarginContainer/GridContainer/FuelSlot" unique_id=2074263926]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="Output" type="Panel" parent="HUD/MainInvent/Furnace/MarginContainer/GridContainer" unique_id=240051678]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+script = ExtResource("4_x3wgy")
+
+[node name="Icon" type="TextureRect" parent="HUD/MainInvent/Furnace/MarginContainer/GridContainer/Output" unique_id=1552226944]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1

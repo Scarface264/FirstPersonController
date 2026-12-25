@@ -3,14 +3,18 @@ class_name InventorySlot
 
 # Emitted whenever the item in this slot changes.
 signal item_changed
-# Emitted (by the OUTPUT slot) after its item was dragged out successfully.
+# Emitted (by an OUTPUT slot) after its item was dragged out successfully.
 signal output_taken
 
-# Tick this in the editor on the crafting result slot.
+# Tick this in the editor on result slots (crafting result, furnace output).
 @export var is_output := false
 
 # Crafting input slots set this to false so a crafted result can't be dropped into the grid.
 var can_receive_output := true
+
+# Optional rule for what this slot accepts, e.g. the furnace's fuel slot.
+# Takes an ItemData and returns true/false. Empty = accepts anything.
+var drop_filter: Callable = Callable()
 
 @onready var icon: TextureRect = $Icon
 
@@ -27,6 +31,13 @@ func set_item(item: ItemData) -> void:
 		icon.texture = null
 
 	item_changed.emit()
+
+
+# Does this slot's filter allow the given item? (Empty slots are always fine.)
+func accepts(item: ItemData) -> bool:
+	if item == null or not drop_filter.is_valid():
+		return true
+	return drop_filter.call(item)
 
 
 # Start dragging an item.
@@ -53,7 +64,7 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 
 # Check whether this slot can receive the dragged item.
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
-	# Nothing can be dropped onto the crafting result slot.
+	# Nothing can be dropped onto a result slot.
 	if is_output:
 		return false
 
@@ -62,18 +73,18 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 
 	var source := data as InventorySlot
 
-	# A crafted result can only go into an EMPTY slot that accepts it.
+	# A result can only go into an EMPTY slot that accepts it.
 	if source.is_output:
-		return item_data == null and can_receive_output
+		return item_data == null and can_receive_output and accepts(source.item_data)
 
-	return true
+	# Normal swap: each side must accept what it would receive.
+	return accepts(source.item_data) and source.accepts(item_data)
 
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	var source := data as InventorySlot
 
-	# Taking the crafted result: place it here, then tell the crafting
-	# panel to consume the ingredients.
+	# Taking a result: place it here, then tell its owner to remove/consume it.
 	if source.is_output:
 		set_item(source.item_data)
 		source.output_taken.emit()
