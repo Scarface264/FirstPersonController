@@ -1,3 +1,6 @@
+Button
+Control
+TabBar
 OmniLight3D
 ProgressBar
 MeshInstance3D
@@ -5,11 +8,7 @@ StaticBody3D
 Label
 Node
 VBoxContainer
-Control
 Path3D
 Marker3D
 Node3D
 GridContainer
-Panel
-HBoxContainer
-CenterContainer

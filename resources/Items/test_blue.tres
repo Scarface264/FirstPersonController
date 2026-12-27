@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://urx7du1q3t4f"]
+
+[ext_resource type="Script" uid="uid://ch38ypragya8k" path="res://Scripts/Item_data.gd" id="1_oog5q"]
+[ext_resource type="Resource" uid="uid://dts31p48d72ea" path="res://resources/Recipes/Plank.tres" id="1_phv4u"]
+[ext_resource type="Texture2D" uid="uid://dxhmood0fkku1" path="res://icon.svg" id="2_utaik"]
+
+[resource]
+script = ExtResource("1_oog5q")
+name = "test blue"
+icon = ExtResource("2_utaik")
+description = "test blue descript"
+equippable = true
+consumable = true
+blueprint_recipe = ExtResource("1_phv4u")
+metadata/_custom_type_script = "uid://ch38ypragya8k"

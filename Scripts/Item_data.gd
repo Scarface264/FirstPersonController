@@ -28,6 +28,11 @@ class_name ItemData
 # How many seconds this item burns in a furnace. 0 = not a fuel.
 @export var fuel_time: float = 0.0
 
+@export_group("Blueprint")
+# If set, this item is a blueprint: using it (right-click while held on the
+# hotbar) teaches the player this recipe and uses the item up.
+@export var blueprint_recipe: RecipeData
+
 
 func _init(p_name: String = "", p_description: String = "", p_icon: Texture2D = null):
 	name = p_name

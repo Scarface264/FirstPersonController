@@ -3,6 +3,9 @@ class_name RecipeData
 
 @export var recipe_name: String = ""
 @export var result: ItemData
+# If true, the player already knows this recipe at the start of the game.
+# Otherwise it stays blank in the Blueprints tab until they use its blueprint item.
+@export var unlocked_by_default := false
 
 # ---- Shapeless recipes (shaped = false) ----
 # Grid must contain exactly these items, in any arrangement.

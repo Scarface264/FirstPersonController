@@ -1,16 +1,29 @@
 extends Control
 class_name CraftingPanel
-#MUST ADD ALL RECIPES TO RECIPES ARRAY BELOW
+
+# Fired when the player learns a new recipe (e.g. by using a blueprint item).
+signal recipe_learned(recipe: RecipeData)
 
 # Assign these in the inspector.
+# This list is also the master list of recipes shown in the Blueprints tab.
 @export var recipes: Array[RecipeData] = []
 @export var input_grid: GridContainer
 @export var output_slot: InventorySlot
 
 var input_slots: Array[InventorySlot] = []
 
+# Recipes the player knows. Only these can be crafted.
+var learned: Array[RecipeData] = []
+
 
 func _ready() -> void:
+	add_to_group("crafting_panel")
+
+	# Recipes that are known from the start.
+	for recipe in recipes:
+		if recipe != null and recipe.unlocked_by_default:
+			learned.append(recipe)
+
 	for child in input_grid.get_children():
 		if child is InventorySlot:
 			var slot := child as InventorySlot
@@ -23,6 +36,52 @@ func _ready() -> void:
 
 	update_result()
 
+
+# ---------- Learning recipes ----------
+
+func is_learned(recipe: RecipeData) -> bool:
+	return learned.has(recipe)
+
+
+# Teach the player a recipe. Returns false if they already knew it.
+func learn_recipe(recipe: RecipeData) -> bool:
+	if recipe == null or learned.has(recipe):
+		return false
+
+	# A recipe that isn't in the master list would never show or craft.
+	if not recipes.has(recipe):
+		push_warning("CraftingPanel: learned a recipe that isn't in its Recipes list. Adding it.")
+		recipes.append(recipe)
+
+	learned.append(recipe)
+	recipe_learned.emit(recipe)
+	update_result()
+	return true
+
+
+# For a save system: the file paths of all learned recipes...
+func get_learned_paths() -> PackedStringArray:
+	var out := PackedStringArray()
+	for recipe in learned:
+		if recipe.resource_path != "":
+			out.append(recipe.resource_path)
+	return out
+
+
+# ...and a way to restore them when loading.
+func set_learned_from_paths(paths: PackedStringArray) -> void:
+	for path in paths:
+		var recipe := load(path) as RecipeData
+		if recipe == null or learned.has(recipe):
+			continue
+		if not recipes.has(recipe):
+			recipes.append(recipe)
+		learned.append(recipe)
+		recipe_learned.emit(recipe)
+	update_result()
+
+
+# ---------- Crafting ----------
 
 # Look at the grid and show (or clear) the matching result.
 func update_result() -> void:
@@ -37,7 +96,9 @@ func find_recipe() -> RecipeData:
 		grid_names.append(slot.item_data.name if slot.item_data != null else "")
 
 	for recipe in recipes:
-		if recipe != null and recipe.matches(grid_names, input_grid.columns):
+		if recipe == null or not learned.has(recipe):
+			continue
+		if recipe.matches(grid_names, input_grid.columns):
 			return recipe
 
 	return null
