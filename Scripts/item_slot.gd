@@ -21,6 +21,21 @@ var drop_filter: Callable = Callable()
 var item_data: ItemData = null
 
 
+func _ready() -> void:
+	# The icon must not swallow mouse hovering, or the slot's tooltip never shows.
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+# Hovering the slot shows the item's name (and description, if it has one).
+func _update_tooltip() -> void:
+	if item_data == null:
+		tooltip_text = ""
+	#elif item_data.description != "": #delete if i dont want description
+		#tooltip_text = item_data.name + "\n" + item_data.description
+	else:
+		tooltip_text = item_data.name
+
+
 # Set an item in this slot.
 func set_item(item: ItemData) -> void:
 	item_data = item
@@ -30,6 +45,7 @@ func set_item(item: ItemData) -> void:
 	else:
 		icon.texture = null
 
+	_update_tooltip()
 	item_changed.emit()
 
 
