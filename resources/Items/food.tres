@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://ch38ypragya8k" path="res://Scripts/Item_data.gd" id="1_bn45s"]
 [ext_resource type="Texture2D" uid="uid://dxhmood0fkku1" path="res://icon.svg" id="1_g63gt"]
+[ext_resource type="PackedScene" uid="uid://p4qiwjn0dowl" path="res://testcan.tscn" id="1_wo2ee"]
 
 [resource]
 script = ExtResource("1_bn45s")
 name = "Food"
 icon = ExtResource("1_g63gt")
 equippable = true
+held_scene = ExtResource("1_wo2ee")
 consumable = true
 hunger_restore = 100.0
 water_restore = 100.0

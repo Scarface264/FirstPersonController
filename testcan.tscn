@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://p4qiwjn0dowl"]
+
+[ext_resource type="PackedScene" uid="uid://ttvv7grum11x" path="res://Assets/Models/Can.glb" id="1_ts348"]
+
+[node name="Testcan" type="Node3D" unique_id=1576208164]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.13602054, 0)
+
+[node name="Can" parent="." unique_id=976108814 instance=ExtResource("1_ts348")]
+transform = Transform3D(-0.95033056, 0, -0.31124237, 0, 1, 0, 0.31124237, 0, -0.95033056, -0.008056164, 0.042378455, -0.014747143)
