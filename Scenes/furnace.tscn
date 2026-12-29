@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c67w48lip38la"]
 
-[ext_resource type="Script" uid="uid://botjobpoib5cx" path="res://furnace.gd" id="1_5qg16"]
-[ext_resource type="Script" uid="uid://dye3i2e2kp8kp" path="res://smelt_recipe.gd" id="2_70vc4"]
+[ext_resource type="Script" uid="uid://botjobpoib5cx" path="res://Scripts/furnace.gd" id="1_5qg16"]
+[ext_resource type="Script" uid="uid://dye3i2e2kp8kp" path="res://Scripts/smelt_recipe.gd" id="2_70vc4"]
 [ext_resource type="Resource" uid="uid://co3mrlj7pbag8" path="res://resources/SmeltRecipes/Aluminum_scrap.tres" id="3_gvx8l"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_hx1nv"]

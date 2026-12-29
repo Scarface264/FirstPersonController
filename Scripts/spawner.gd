@@ -117,12 +117,7 @@ func try_spawn() -> Node3D:
 	follower.add_child(enemy)
 	enemy.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(model_forward_offset_degrees)), Vector3.ZERO)
 
-	# If the enemy is destroyed or taken out of the follower (killed, caught by
-	# the fishing rod, ...), clean up the empty follower so nothing piles up.
-	enemy.tree_exited.connect(func():
-		if is_instance_valid(follower):
-			follower.queue_free()
-	)
+	# (The PathWalker cleans itself up if its enemy is destroyed or removed.)
 
 	_alive.append(follower)
 	return enemy

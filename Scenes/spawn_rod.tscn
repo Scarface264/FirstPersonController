@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://tdr5145mbaet"]
+
+[ext_resource type="PackedScene" uid="uid://c1kd3nia1sami" path="res://Scenes/fishing_rod.tscn" id="1_nt2vw"]
+[ext_resource type="Script" uid="uid://b3vax7ly8p65l" path="res://Scripts/spawn_rod.gd" id="2_6al6u"]
+
+[node name="SpawnRod" unique_id=859916927 instance=ExtResource("1_nt2vw")]
+script = ExtResource("2_6al6u")
+spawn_distance = 2.0
+spawn_height = 1.0
+snap_to_ground = true
+ground_mask = 1
+face_player = true

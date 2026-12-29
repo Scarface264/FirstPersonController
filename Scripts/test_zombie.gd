@@ -2,6 +2,7 @@ extends RigidBody3D
 @export var target: Node3D
 @export var speed := 5.0
 @export var item_data: ItemData
+@export var spawn_scene: PackedScene
 
 @onready var backpack: RigidBody3D = $BackBag
 @onready var zombie: RigidBody3D =$"."

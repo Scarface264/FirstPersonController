@@ -1,4 +1,5 @@
 extends Node3D
+class_name FishingRod
 
 @export var cast_force := 15.0
 @export var reel_force := 10.0
@@ -50,12 +51,13 @@ func is_ui_locked() -> bool:
 		player = get_tree().get_first_node_in_group("player")
 	return is_instance_valid(player) and player.input_locked
 
+
 func get_hud() -> Node:
 	if not is_instance_valid(inventory_hud):
 		inventory_hud = get_tree().get_first_node_in_group("hud")
 	return inventory_hud
-	
-	
+
+
 func _process(_delta):
 	# Cast when the player presses the cast button (and no UI is open).
 	if Input.is_action_just_pressed("cast") and not is_cast and not is_ui_locked():
@@ -194,29 +196,38 @@ func finish_reel():
 	bobber.linear_velocity = Vector3.ZERO
 	bobber.angular_velocity = Vector3.ZERO
 
-	if caught_object != null:
-		var item_data = caught_object.get("item_data")
-
-		if item_data is ItemData:
-			var hud := get_hud()
-			if hud != null:
-				if not hud.add_item(item_data):
-					print("Inventory full, couldn't keep: ", item_data.name)
-			else:
-				print("Inventory HUD is missing!")
-		else:
-			print("Object does not have valid ItemData!")
+	if is_instance_valid(caught_object):
+		# What happens to the catch is decided here. Other rods override it.
+		_deliver_catch(caught_object)
 
 		if caught_object is CollisionObject3D:
 			bobber.remove_collision_exception_with(caught_object)
 
 		caught_object.queue_free()
-		caught_object = null
+
+	caught_object = null
 
 	bobber.global_position = to_global(starting_local_position)
 	bobber.freeze = true
 
 	update_line()
+
+
+# Called when a catch is reeled all the way in. The caught object is removed
+# afterwards. This version puts its ItemData in the inventory. A child script
+# can override this to do something else (see spawn_fishing_rod.gd).
+func _deliver_catch(object: Node3D) -> void:
+	var item_data = object.get("item_data")
+
+	if item_data is ItemData:
+		var hud := get_hud()
+		if hud != null:
+			if not hud.add_item(item_data):
+				print("Inventory full, couldn't keep: ", item_data.name)
+		else:
+			print("Inventory HUD is missing!")
+	else:
+		print("Object does not have valid ItemData!")
 
 
 # ============================================================

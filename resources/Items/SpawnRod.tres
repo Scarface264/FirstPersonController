@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cujd1jv3t44en"]
+
+[ext_resource type="Script" uid="uid://ch38ypragya8k" path="res://Scripts/Item_data.gd" id="1_gkx0q"]
+[ext_resource type="PackedScene" uid="uid://tdr5145mbaet" path="res://Scenes/spawn_rod.tscn" id="1_p6in3"]
+[ext_resource type="Texture2D" uid="uid://cstlkakr0h5gv" path="res://Assets/Models/Can_coke.png" id="2_g0mob"]
+
+[resource]
+script = ExtResource("1_gkx0q")
+name = "SpawnRod"
+icon = ExtResource("2_g0mob")
+equippable = true
+held_scene = ExtResource("1_p6in3")
+metadata/_custom_type_script = "uid://ch38ypragya8k"

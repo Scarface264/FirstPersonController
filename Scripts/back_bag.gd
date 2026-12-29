@@ -1,6 +1,6 @@
 extends RigidBody3D
 
-@export var item_data: ItemData
+@export var spawn_scene: PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

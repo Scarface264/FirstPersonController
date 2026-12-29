@@ -8,12 +8,12 @@
 [ext_resource type="Script" uid="uid://bwwmghsy1u343" path="res://Scripts/item_slot.gd" id="4_x3wgy"]
 [ext_resource type="Script" uid="uid://omlxms1bl1wu" path="res://Scripts/crafting_panel.gd" id="5_fkybt"]
 [ext_resource type="Script" uid="uid://olhy7gewxm5r" path="res://Scripts/recipe_data.gd" id="6_3smsa"]
-[ext_resource type="Script" uid="uid://fh0oo6n8qxm" path="res://Scenes/blueprints_panel.gd" id="6_7dp3o"]
+[ext_resource type="Script" uid="uid://fh0oo6n8qxm" path="res://Scripts/blueprints_panel.gd" id="6_7dp3o"]
 [ext_resource type="Script" uid="uid://dj64mpt4w7qed" path="res://Scripts/clock_label.gd" id="6_pu2lt"]
 [ext_resource type="Resource" uid="uid://dts31p48d72ea" path="res://resources/Recipes/Plank.tres" id="7_8erm5"]
 [ext_resource type="Script" uid="uid://r2y7ucgiimnp" path="res://Scripts/stats.gd" id="9_f1ek2"]
 [ext_resource type="Script" uid="uid://w714s7ilgou4" path="res://Scripts/stats_bars.gd" id="10_tx1dd"]
-[ext_resource type="Script" uid="uid://drdr556hgstfq" path="res://Scenes/furnace_panel.gd" id="12_ukyrk"]
+[ext_resource type="Script" uid="uid://drdr556hgstfq" path="res://Scripts/furnace_panel.gd" id="12_ukyrk"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xc2g5"]
 

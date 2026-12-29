@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cw1us0ybfo3um" path="res://Scripts/back_bag.gd" id="1_cj3ay"]
 [ext_resource type="Material" uid="uid://b122sws3pt7w7" path="res://Materials/Red.tres" id="1_kf3wu"]
+[ext_resource type="PackedScene" uid="uid://dhjmwcuty2tba" path="res://Scenes/chest.tscn" id="2_je8yd"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_kp7iv"]
 material = ExtResource("1_kf3wu")
@@ -11,6 +12,7 @@ points = PackedVector3Array(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5
 
 [node name="BackBag" type="RigidBody3D" unique_id=631772416 groups=["catchable"]]
 script = ExtResource("1_cj3ay")
+spawn_scene = ExtResource("2_je8yd")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=547822676]
 mesh = SubResource("BoxMesh_kp7iv")

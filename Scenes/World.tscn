@@ -2,7 +2,7 @@
 
 [ext_resource type="Material" uid="uid://b4s0xnt1f6lia" path="res://Materials/Green.tres" id="1_o5nrg"]
 [ext_resource type="Script" uid="uid://hxl5l0rh7kj7" path="res://Scripts/world.gd" id="1_y7y61"]
-[ext_resource type="PackedScene" uid="uid://c67w48lip38la" path="res://furnace.tscn" id="3_ti1bm"]
+[ext_resource type="PackedScene" uid="uid://c67w48lip38la" path="res://Scenes/furnace.tscn" id="3_ti1bm"]
 [ext_resource type="PackedScene" uid="uid://cmcmp3nbcyt38" path="res://Scenes/player.tscn" id="4_uo7di"]
 [ext_resource type="Material" uid="uid://p2nkjd3ge3qm" path="res://Materials/Blue.tres" id="5_te4rd"]
 [ext_resource type="Script" uid="uid://qsqxut731f8b" path="res://Scripts/path_follow_3d.gd" id="6_y7y61"]
@@ -134,11 +134,6 @@ item_data = ExtResource("7_q2d71")
 [node name="Spawner2" parent="." unique_id=429274950 node_paths=PackedStringArray("paths") instance=ExtResource("10_kn06e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.709093, 0, -13.238256)
 paths = [NodePath("../Path3D2")]
-spawn_at = null
-max_alive = null
-initial_spawn = null
-enabled = null
-player_distance_limit = null
 
 [node name="Path3D2" type="Path3D" parent="." unique_id=856700951]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.104689, -1.9073486e-06, -15.067026)

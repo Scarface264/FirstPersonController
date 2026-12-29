@@ -29,6 +29,15 @@ var _stopped := false
 func _ready() -> void:
 	_phase = randf() * TAU
 
+	# If the enemy is destroyed or taken out of this follower (killed, caught by
+	# the fishing rod, ...), remove the empty follower so nothing piles up.
+	child_exiting_tree.connect(_on_child_exiting_tree)
+
+
+func _on_child_exiting_tree(_child: Node) -> void:
+	if not is_queued_for_deletion():
+		queue_free()
+
 
 func _physics_process(delta: float) -> void:
 	if _stopped:
