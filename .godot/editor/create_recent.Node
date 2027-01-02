@@ -1,10 +1,11 @@
+CollisionShape3D
+StaticBody3D
+MeshInstance3D
 Button
 Control
 TabBar
 OmniLight3D
 ProgressBar
-MeshInstance3D
-StaticBody3D
 Label
 Node
 VBoxContainer

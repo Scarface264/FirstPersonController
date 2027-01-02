@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dhjmwcuty2tba" path="res://Scenes/chest.tscn" id="8_q2d71"]
 [ext_resource type="PackedScene" uid="uid://cxwvdudxbb2pa" path="res://Scenes/spawner.tscn" id="10_kn06e"]
 [ext_resource type="Script" uid="uid://kxai35pyexn3" path="res://Scripts/day_night_cycle.gd" id="11_7yo87"]
+[ext_resource type="PackedScene" uid="uid://lrt51g4ysyeh" path="res://Scenes/cropplot.tscn" id="13_op4cu"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5lq0h"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -141,3 +142,6 @@ curve = SubResource("Curve3D_kn06e")
 
 [node name="Chest" parent="." unique_id=1197400969 instance=ExtResource("8_q2d71")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.453491, 1.4010992, 18.349773)
+
+[node name="Cropplot" parent="." unique_id=1030083568 instance=ExtResource("13_op4cu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8406024, 0.013236046, -4.048371)
