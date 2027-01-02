@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://djnp0itwdk2c8"]
+
+[ext_resource type="Resource" uid="uid://w1kearpogeut" path="res://resources/PlantData/TestPlant.tres" id="1_kk6tf"]
+[ext_resource type="PackedScene" uid="uid://ttvv7grum11x" path="res://Assets/Models/Can.glb" id="2_30wcl"]
+[ext_resource type="Texture2D" uid="uid://dxhmood0fkku1" path="res://icon.svg" id="3_g860g"]
+[ext_resource type="Script" uid="uid://ch38ypragya8k" path="res://Scripts/Item_data.gd" id="4_2hnv7"]
+
+[resource]
+script = ExtResource("4_2hnv7")
+name = "Seed"
+icon = ExtResource("3_g860g")
+equippable = true
+held_scene = ExtResource("2_30wcl")
+crop = ExtResource("1_kk6tf")
+metadata/_custom_type_script = "uid://ch38ypragya8k"

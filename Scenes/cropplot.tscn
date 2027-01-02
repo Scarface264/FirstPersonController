@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://lrt51g4ysyeh"]
 
 [ext_resource type="PackedScene" uid="uid://byexsxowe2bnt" path="res://Assets/Models/Cropplot.glb" id="1_3fsut"]
+[ext_resource type="Script" uid="uid://7xywhumi6j5i" path="res://Scenes/cropplot.gd" id="2_rfaei"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hx1nv"]
 size = Vector3(3.9699707, 1.4486389, 5.984375)
 
 [node name="Cropplot" unique_id=1030083568 instance=ExtResource("1_3fsut")]
+script = ExtResource("2_rfaei")
 
 [node name="Crate" parent="." index="0" unique_id=1935382010]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 3, 0, 1, 0)
@@ -21,3 +23,6 @@ collision_mask = 3
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=180284288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003540039, 0.22431946, 0.0053710938)
 shape = SubResource("BoxShape3D_hx1nv")
+
+[node name="PlantPoint" type="Marker3D" parent="." index="3" unique_id=638853877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4486679, 0)

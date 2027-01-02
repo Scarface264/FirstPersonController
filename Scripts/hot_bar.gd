@@ -32,6 +32,7 @@ func _ready() -> void:
 	slots[1].set_item(preload("res://resources/Items/chest_item.tres"))
 	slots[2].set_item(preload("res://resources/Items/food.tres"))
 	slots[3].set_item(preload("res://resources/Items/SpawnRod.tres"))
+	slots[4].set_item(preload("res://resources/Items/PlantTest.tres"))
 	_update_highlight()
 	_last_held = get_selected_item()
 

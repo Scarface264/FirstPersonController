@@ -62,10 +62,7 @@ func _ready() -> void:
 	for child in inventory_grid.get_children():
 		if child is InventorySlot:
 			slots.append(child)
-			
-	slots[0].set_item(preload("res://resources/Items/test_blue.tres"))
 
-	
 	# Collect chest inventory slots.
 	for child in chest_grid.get_children():
 		if child is InventorySlot:
@@ -228,6 +225,19 @@ func add_item(item: ItemData) -> bool:
 
 	print("Inventory is full!")
 	return false
+
+
+# How many more items fit (inventory plus hotbar).
+func free_slot_count() -> int:
+	var count := 0
+	for slot in slots:
+		if slot.item_data == null:
+			count += 1
+	if hotbar != null:
+		for slot in hotbar.slots:
+			if slot.item_data == null:
+				count += 1
+	return count
 
 
 # ---------- Chest ----------

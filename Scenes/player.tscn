@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://d0sgc75tg8m8d" path="res://Scripts/consumer.gd" id="4_gymyn"]
 [ext_resource type="Script" uid="uid://bwwmghsy1u343" path="res://Scripts/item_slot.gd" id="4_x3wgy"]
 [ext_resource type="Script" uid="uid://omlxms1bl1wu" path="res://Scripts/crafting_panel.gd" id="5_fkybt"]
+[ext_resource type="Script" uid="uid://gsyw74828hj5" path="res://Scenes/planter.gd" id="5_h4iuc"]
 [ext_resource type="Script" uid="uid://olhy7gewxm5r" path="res://Scripts/recipe_data.gd" id="6_3smsa"]
 [ext_resource type="Script" uid="uid://fh0oo6n8qxm" path="res://Scripts/blueprints_panel.gd" id="6_7dp3o"]
 [ext_resource type="Script" uid="uid://dj64mpt4w7qed" path="res://Scripts/clock_label.gd" id="6_pu2lt"]
@@ -47,6 +48,9 @@ script = ExtResource("2_8erm5")
 
 [node name="Consumer" type="Node" parent="." unique_id=731551022]
 script = ExtResource("4_gymyn")
+
+[node name="Planter" type="Node" parent="." unique_id=420715693]
+script = ExtResource("5_h4iuc")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1887525909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

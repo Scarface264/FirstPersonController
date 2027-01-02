@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://w1kearpogeut"]
+
+[ext_resource type="Resource" uid="uid://d0q2rc3cr0bwx" path="res://resources/Items/wood.tres" id="1_bmi14"]
+[ext_resource type="Script" uid="uid://cd43udcpf2uii" path="res://Scripts/crop_data.gd" id="1_elbo0"]
+[ext_resource type="PackedScene" uid="uid://70ntkqrveniq" path="res://Assets/Models/Planttest.glb" id="1_nbk6j"]
+
+[resource]
+script = ExtResource("1_elbo0")
+crop_name = "Test"
+model_scene = ExtResource("1_nbk6j")
+seconds_per_stage = 1.0
+harvest_item = ExtResource("1_bmi14")
+metadata/_custom_type_script = "uid://cd43udcpf2uii"

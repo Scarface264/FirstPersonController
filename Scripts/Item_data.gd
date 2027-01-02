@@ -33,6 +33,11 @@ class_name ItemData
 # hotbar) teaches the player this recipe and uses the item up.
 @export var blueprint_recipe: RecipeData
 
+@export_group("Planting")
+# If set, this item is a seed: right-click an empty crop plot while holding it
+# (selected on the hotbar) to plant this crop.
+@export var crop: CropData
+
 
 func _init(p_name: String = "", p_description: String = "", p_icon: Texture2D = null):
 	name = p_name

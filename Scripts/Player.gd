@@ -24,12 +24,12 @@ var input_locked := false
 var current_target: Node = null
 
 @onready var placement: Placement = $Placement
+@onready var consumer: Consumer = $Consumer
+@onready var planter: Planter = $Planter
 
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var raycast: RayCast3D = $Head/Camera3D/RayCast3D
-
-@onready var consumer: Consumer = $Consumer
 
 # Where the equipped item appears.
 @onready var hand: Node3D = $Head/Camera3D/Hand
@@ -128,8 +128,11 @@ func _headbob(time: float) -> Vector3:
 
 # Called by the hotbar whenever the selected slot's item changes.
 func _on_held_item_changed(item: ItemData) -> void:
-	placement.set_item(item)   # <-- add this
-	consumer.set_item(item)   # <-- add this
+	# Tell each item-using component what's in hand now.
+	placement.set_item(item)
+	consumer.set_item(item)
+	planter.set_item(item)
+
 	if is_instance_valid(held_instance):
 		held_instance.queue_free()
 		held_instance = null
@@ -137,6 +140,7 @@ func _on_held_item_changed(item: ItemData) -> void:
 	if item != null and item.equippable and item.held_scene != null:
 		held_instance = item.held_scene.instantiate()
 		hand.add_child(held_instance)
+
 
 # ---------- Interaction ----------
 

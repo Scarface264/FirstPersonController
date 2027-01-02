@@ -1,3 +1,5 @@
+Marker3D
+Node
 CollisionShape3D
 StaticBody3D
 MeshInstance3D
@@ -7,9 +9,6 @@ TabBar
 OmniLight3D
 ProgressBar
 Label
-Node
 VBoxContainer
 Path3D
-Marker3D
 Node3D
-GridContainer

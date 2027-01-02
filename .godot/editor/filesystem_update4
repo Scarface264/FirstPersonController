@@ -4,3 +4,14 @@ res://resources/Items/fishing_rod.tres
 res://resources/Items/wood.tres
 res://Scenes/World.tscn
 res://Scenes/cropplot.tscn
+res://Scripts/Item_data.gd
+res://Scripts/hud.gd
+res://crop_data.gd
+res://Scenes/cropplot.gd
+res://Scenes/player.tscn
+res://Scenes/planter.gd
+res://resources/PlantData/TestPlant.tres
+res://Scripts/crop_data.gd
+res://resources/Items/PlantTest.tres
+res://Scripts/hot_bar.gd
+res://Scripts/Player.gd
